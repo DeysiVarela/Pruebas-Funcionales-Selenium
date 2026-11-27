@@ -2,6 +2,7 @@ import pytest
 
 from pages.login_page import LoginPage
 
+from pages.inventory_page import InventoryPage
 
 @pytest.mark.parametrize(
     "usuario, clave, mensaje",
@@ -17,3 +18,12 @@ def test_login_invalido(driver, usuario, clave, mensaje):
     pagina.load()
     pagina.login(usuario, clave)
     assert mensaje in pagina.error_message()
+
+@pytest.mark.smoke
+def test_login_valido(driver):
+    pagina = LoginPage(driver)
+    inventario = InventoryPage(driver)
+    pagina.load()
+    pagina.login("standard_user", "secret_sauce")
+    inventario.wait_until_loaded()
+    assert inventario.URL_PATH in driver.current_url
