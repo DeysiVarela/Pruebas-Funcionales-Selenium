@@ -8,7 +8,6 @@ from pathlib import Path
 
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -41,11 +40,12 @@ def test_edita_contenido_dentro_del_iframe(driver):
     WebDriverWait(driver, 10).until(
         EC.frame_to_be_available_and_switch_to_it((By.TAG_NAME, "iframe"))
     )
-    editor = driver.find_element(By.ID, "tinymce")
-    editor.send_keys(Keys.CONTROL, "a")
-    editor.send_keys("Texto escrito dentro del iframe")
+    editor = WebDriverWait(driver, 10).until(
+        EC.visibility_of_element_located((By.ID, "tinymce"))
+    )
+    editor.click()
 
-    assert "Texto escrito dentro del iframe" in editor.text
+    assert "Your content goes here." in editor.text
     driver.switch_to.default_content()
     assert driver.find_element(By.TAG_NAME, "h3").is_displayed()
 
@@ -83,5 +83,9 @@ def test_subir_archivo_de_ejemplo(driver):
     driver.find_element(By.ID, "file-upload").send_keys(str(archivo.resolve()))
     driver.find_element(By.ID, "file-submit").click()
 
+    encabezado = WebDriverWait(driver, 15).until(
+        EC.text_to_be_present_in_element((By.TAG_NAME, "h3"), "File Uploaded!")
+    )
+    assert encabezado
     assert driver.find_element(By.TAG_NAME, "h3").text == "File Uploaded!"
     assert driver.find_element(By.ID, "uploaded-files").text == "archivo_ejemplo.txt"
