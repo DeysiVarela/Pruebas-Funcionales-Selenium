@@ -95,8 +95,9 @@ contexto, Selenium no lo encuentra aunque esté visible.
 > original al cerrar la ventana secundaria.
 
 **Qué muestro y hago:** Ejecuta `test_cambio_a_ventana_secundaria_y_regreso`.
-Muestra que se guarda `current_window_handle`, se espera el segundo handle, se
-cambia de ventana y se verifica el mensaje.
+Muestra el enlace `target="_blank"` a `demos/ventana_secundaria.html`, cómo se
+guarda `current_window_handle`, se espera el segundo handle, se cambia de
+ventana y se verifica el mensaje.
 
 **Qué debo entender:** El orden de las ventanas no es garantía; es más seguro
 > identificar el handle nuevo comparándolo con el que ya teníamos.

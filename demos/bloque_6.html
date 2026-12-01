@@ -56,13 +56,7 @@
 
   <section aria-label="Ventana nueva">
     <h2>Ventanas y pestañas</h2>
-    <button id="abrir-ventana" type="button">Abrir ventana</button>
-    <script>
-      document.querySelector('#abrir-ventana').addEventListener('click', () => {
-        const nueva = window.open('', 'ventana-demo');
-        nueva.document.write('<title>Ventana secundaria</title><p id="mensaje-ventana">Contenido de la ventana secundaria</p>');
-      });
-    </script>
+    <a id="abrir-ventana" href="ventana_secundaria.html" target="_blank">Abrir ventana secundaria</a>
   </section>
 
   <section aria-label="Hover">
