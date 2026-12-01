@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Demostración Selenium — Bloque 6</title>
+  <style>
+    body { font: 16px sans-serif; margin: 2rem auto; max-width: 48rem; }
+    section { border: 1px solid #bbb; margin: 1rem 0; padding: 1rem; }
+    #tooltip { display: none; margin-left: .5rem; }
+    #hover-target:hover #tooltip { display: inline; }
+    iframe { border: 1px solid #777; height: 5rem; width: 24rem; }
+  </style>
+</head>
+<body>
+  <h1>Ejercicios reproducibles de Selenium</h1>
+
+  <section aria-label="Interacciones">
+    <h2>Interacciones</h2>
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text">
+    <button id="saludar" type="button" onclick="document.querySelector('#salida').textContent = 'Hola, ' + document.querySelector('#nombre').value">Saludar</button>
+    <input id="aceptar" type="checkbox">
+    <label for="aceptar">Aceptar</label>
+    <p id="salida" aria-live="polite"></p>
+  </section>
+
+  <section aria-label="Select">
+    <h2>Select</h2>
+    <label for="color">Color</label>
+    <select id="color">
+      <option value="">Elige un color</option>
+      <option value="azul">Azul</option>
+      <option value="verde">Verde</option>
+    </select>
+    <p id="color-elegido" aria-live="polite"></p>
+    <script>document.querySelector('#color').addEventListener('change', event => document.querySelector('#color-elegido').textContent = event.target.value);</script>
+  </section>
+
+  <section aria-label="Alertas">
+    <h2>Alertas</h2>
+    <button id="mostrar-alerta" type="button" onclick="alert('Alerta de demostración')">Mostrar alerta</button>
+  </section>
+
+  <section aria-label="Iframe">
+    <h2>Iframe</h2>
+    <iframe id="marco" title="Marco de demostración" srcdoc="<button id='accion-marco'>Acción en el marco</button><p id='resultado-marco'></p>"></iframe>
+    <script>
+      document.querySelector('#marco').addEventListener('load', event => {
+        const marco = event.target.contentDocument;
+        marco.querySelector('#accion-marco').addEventListener('click', () => {
+          marco.querySelector('#resultado-marco').textContent = 'Acción dentro del iframe';
+        });
+      });
+    </script>
+  </section>
+
+  <section aria-label="Ventana nueva">
+    <h2>Ventanas y pestañas</h2>
+    <button id="abrir-ventana" type="button">Abrir ventana</button>
+    <script>
+      document.querySelector('#abrir-ventana').addEventListener('click', () => {
+        const nueva = window.open('', 'ventana-demo');
+        nueva.document.write('<title>Ventana secundaria</title><p id="mensaje-ventana">Contenido de la ventana secundaria</p>');
+      });
+    </script>
+  </section>
+
+  <section aria-label="Hover">
+    <h2>Hover</h2>
+    <button id="hover-target" type="button">Pasa el cursor aquí <span id="tooltip">Texto visible al pasar el cursor</span></button>
+  </section>
+
+  <section aria-label="Carga de archivo">
+    <h2>Upload de archivos</h2>
+    <label for="archivo">Seleccionar archivo</label>
+    <input id="archivo" type="file">
+    <p id="archivo-seleccionado" aria-live="polite"></p>
+    <script>document.querySelector('#archivo').addEventListener('change', event => document.querySelector('#archivo-seleccionado').textContent = event.target.files[0]?.name ?? '');</script>
+  </section>
+</body>
+</html>
