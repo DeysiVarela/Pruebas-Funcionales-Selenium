@@ -86,3 +86,25 @@ screenshots/         Capturas de pruebas fallidas
 - El carrito muestra el producto agregado.
 - Quitar un producto del carrito.
 - Completar una compra.
+
+## Bloque 6: interacciones de Selenium
+
+Los ejemplos didácticos están en `demos/bloque_6.html` y se ejercitan con
+`tests/test_interacciones_bloque_6.py`. La página es local, así que estas
+demostraciones no dependen de un sitio externo. Incluyen campos, botones,
+checkboxes, `Select`, alertas, iframes, ventanas, hover y selección de un
+archivo local. Para ejecutar este grupo:
+
+```powershell
+python -m pytest tests/test_interacciones_bloque_6.py -v
+```
+
+La fixture `driver` está en `conftest.py`: crea el navegador antes de cada
+prueba y lo cierra al terminar. `pytest.ini` indica que las pruebas están en
+`tests/` y configura el reporte HTML. La Persona 2B puede continuar usando esa
+fixture desde sus archivos de prueba, incluido el `test_login.py` existente;
+los bloques de esperas y parametrización ya presentes se mantienen fuera del
+alcance de esta parte.
+
+El guion de exposición y la lista de comprobación de grabación están en
+[`docs/guion_parte_2a.md`](docs/guion_parte_2a.md).
