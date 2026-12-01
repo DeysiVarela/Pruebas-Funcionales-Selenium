@@ -16,9 +16,11 @@
 
   <section aria-label="Interacciones">
     <h2>Interacciones</h2>
-    <label for="nombre">Nombre</label>
-    <input id="nombre" type="text">
-    <button id="saludar" type="button" onclick="document.querySelector('#salida').textContent = 'Hola, ' + document.querySelector('#nombre').value">Saludar</button>
+    <form id="form-saludo" onsubmit="event.preventDefault(); document.querySelector('#salida').textContent = 'Hola, ' + document.querySelector('#nombre').value">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" type="text" value="Texto anterior">
+      <button id="saludar" type="submit">Saludar</button>
+    </form>
     <input id="aceptar" type="checkbox">
     <label for="aceptar">Aceptar</label>
     <p id="salida" aria-live="polite"></p>
@@ -38,7 +40,8 @@
 
   <section aria-label="Alertas">
     <h2>Alertas</h2>
-    <button id="mostrar-alerta" type="button" onclick="alert('Alerta de demostración')">Mostrar alerta</button>
+    <button id="mostrar-alerta" type="button" onclick="document.querySelector('#resultado-alerta').textContent = confirm('Confirmación de demostración') ? 'Aceptado' : 'Cancelado'">Mostrar confirmación</button>
+    <p id="resultado-alerta" aria-live="polite"></p>
   </section>
 
   <section aria-label="Iframe">
@@ -70,6 +73,12 @@
     <input id="archivo" type="file">
     <p id="archivo-seleccionado" aria-live="polite"></p>
     <script>document.querySelector('#archivo').addEventListener('change', event => document.querySelector('#archivo-seleccionado').textContent = event.target.files[0]?.name ?? '');</script>
+  </section>
+
+  <section aria-label="Scroll y JavaScript">
+    <h2>Scroll y JavaScript</h2>
+    <p>Este elemento está al final de la página para practicar scroll.</p>
+    <button id="elemento-final" type="button">Elemento al que desplazarse</button>
   </section>
 </body>
 </html>

@@ -89,14 +89,23 @@ screenshots/         Capturas de pruebas fallidas
 
 ## Bloque 6: interacciones de Selenium
 
-Los ejemplos didácticos están en `demos/bloque_6.html` y se ejercitan con
-`tests/test_interacciones_bloque_6.py`. La página es local, así que estas
-demostraciones no dependen de un sitio externo. Incluyen campos, botones,
-checkboxes, `Select`, alertas, iframes, ventanas, hover y selección de un
-archivo local. Para ejecutar este grupo:
+Los ejemplos reproducibles están en `demos/bloque_6.html` y se ejercitan con
+`tests/test_interacciones_bloque_6.py`. Incluyen escritura, borrado, clic,
+lectura de texto y atributos, estado de elementos, `Keys.ENTER`, confirmaciones
+JavaScript, iframes, ventanas, hover, carga de archivos y scroll con JavaScript.
+El ordenamiento por precio de SauceDemo está en `tests/test_esperas.py` y usa
+`Select`. Para ejecutar los ejemplos locales:
 
 ```powershell
 python -m pytest tests/test_interacciones_bloque_6.py -v
+```
+
+Los ejemplos que usan específicamente `the-internet.herokuapp.com` están en
+`demos/test_bloque_6_sitio_externo.py`. No forman parte de la ejecución normal;
+ejecútalos explícitamente y con conexión a Internet:
+
+```powershell
+python -m pytest demos/test_bloque_6_sitio_externo.py -v
 ```
 
 La fixture `driver` está en `conftest.py`: crea el navegador antes de cada

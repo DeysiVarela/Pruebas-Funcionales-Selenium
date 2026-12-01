@@ -46,7 +46,7 @@ def build_options(browser_name, headless):
         options.add_argument("--headless=new")
         options.add_argument("--window-size=1920,1080")
     else:
-        options.add_argument("--start-maximized")
+        options.add_argument("--window-size=1366,768")
     return options
 
 

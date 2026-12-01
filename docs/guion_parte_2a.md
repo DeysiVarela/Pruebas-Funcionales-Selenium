@@ -2,14 +2,17 @@
 
 Duración estimada: **8 a 10 minutos**, ajustable al tiempo asignado. El guion
 corresponde a `demos/bloque_6.html` y `tests/test_interacciones_bloque_6.py`.
+El ordenamiento de SauceDemo usa el ejemplo existente en `tests/test_esperas.py`;
+los casos específicos de The Internet están en `demos/test_bloque_6_sitio_externo.py`.
 
 ## Preparación antes de grabar
 
 1. Activa el entorno virtual e instala `requirements.txt`.
 2. Comprueba que Chrome esté instalado y que Selenium pueda iniciar el driver.
 3. Abre el repositorio en el editor y deja visibles el README y la carpeta `demos/`.
-4. Ensaya `python -m pytest tests/test_interacciones_bloque_6.py -v`.
-5. Si prefieres que no se abra la ventana del navegador, ejecuta `$env:HEADLESS="1"; python -m pytest tests/test_interacciones_bloque_6.py -v`.
+4. Para que Chrome se vea durante la grabación, ejecuta `$env:HEADLESS="0"`.
+5. Ensaya `python -m pytest tests/test_interacciones_bloque_6.py -v`.
+6. Los casos de The Internet requieren conexión y se ensayan por separado.
 
 ## 1. Presentación e introducción (30 segundos)
 
@@ -32,14 +35,16 @@ resultado de forma repetible.
 
 **Qué digo:**
 
-> Empiezo con acciones comunes: escribir en un campo, pulsar un botón y marcar
-> una casilla. En la prueba buscamos los elementos por su identificador, hacemos
-> esas acciones y luego comprobamos el texto y el estado de la casilla.
+> Empiezo con acciones comunes: comprobar si un campo se ve y está habilitado,
+> borrar el contenido con `clear`, escribir con `send_keys`, leer su valor con
+> `get_attribute` y enviar el formulario con Enter. También hacemos clic en una
+> casilla y comprobamos su texto y estado.
 
 **Qué muestro y hago:** En `tests/test_interacciones_bloque_6.py`, muestra
-`test_interacciones_con_campos_botones_y_checkbox`. En la página escribe
-“Ana”, pulsa “Saludar” y marca “Aceptar”. El resultado esperado es “Hola, Ana”
-y la casilla marcada.
+`test_interacciones_con_campos_botones_y_checkbox`. La página empieza con
+“Texto anterior”; la prueba lo borra, escribe “Ana”, envía el formulario con
+`Keys.ENTER` y marca “Aceptar”. El resultado esperado es “Hola, Ana” y la
+casilla marcada.
 
 **Qué debo entender:** Selenium localiza elementos y usa métodos como
 `send_keys`, `click` e `is_selected` para interactuar y comprobar estado.
@@ -48,12 +53,15 @@ y la casilla marcada.
 
 **Qué digo:**
 
-> Para un `select` HTML usamos la clase `Select` de Selenium. Así elegimos una
-> opción por su valor, que suele ser más claro y estable que simular teclas.
+> Para un `select` HTML usamos la clase `Select` de Selenium. En SauceDemo
+> elegimos el orden ascendente de precios y verificamos que los precios quedan
+> ordenados.
 
-**Qué muestro y hago:** Muestra `test_select_por_valor`, la importación de
-`Select` y el `<select id="color">` en la página. Elige “Verde”; el texto
-`verde` aparece debajo.
+**Qué muestro y hago:** Abre `tests/test_esperas.py` y muestra
+`test_products_can_be_sorted_by_price`; señala
+`InventoryPage.select_sort_option("lohi")` y la aserción que compara la lista
+con `sorted(prices)`. Para explicar un `select` aislado, muestra además
+`test_select_por_valor` y elige “Verde” en la demo local.
 
 **Qué debo entender:** `Select` funciona con elementos HTML `<select>` nativos;
 un menú construido con otros elementos requiere otra estrategia.
@@ -62,11 +70,13 @@ un menú construido con otros elementos requiere otra estrategia.
 
 **Qué digo:**
 
-> Las alertas del navegador no son elementos normales del HTML. Por eso primero
-> esperamos a que aparezca la alerta, leemos su mensaje y la aceptamos.
+> Esta confirmación JavaScript pertenece al navegador. Esperamos a que aparezca,
+> leemos el mensaje y probamos las dos respuestas: aceptar y cancelar.
 
-**Qué muestro y hago:** Ejecuta `test_alerta_se_lee_y_se_acepta`. Se abre una
-alerta con “Alerta de demostración”; el test verifica el texto y la acepta.
+**Qué muestro y hago:** Ejecuta `test_confirmacion_javascript_se_acepta` y
+`test_confirmacion_javascript_se_cancela`; la página muestra “Aceptado” o
+“Cancelado”. Luego, en `demos/test_bloque_6_sitio_externo.py`, señala el caso
+“Click for JS Confirm” de `/javascript_alerts`.
 
 **Qué debo entender:** Mientras la alerta está abierta, hay que interactuar con
 ella mediante `driver.switch_to.alert` o una condición de espera para alertas.
@@ -76,15 +86,16 @@ ella mediante `driver.switch_to.alert` o una condición de espera para alertas.
 **Qué digo:**
 
 > Un iframe contiene otro documento dentro de la página. Selenium debe cambiar
-> al contexto del marco antes de buscar sus elementos y volver al documento
-> principal cuando termina.
+> al contexto del marco antes de buscar o escribir en sus elementos y volver al
+> documento principal cuando termina.
 
 **Qué muestro y hago:** Ejecuta `test_interaccion_dentro_de_iframe_y_regreso_al_documento`.
 Muestra `switch_to.frame` y `switch_to.default_content`; dentro del marco pulsa
 “Acción en el marco” y se muestra “Acción dentro del iframe”.
 
 **Qué debo entender:** Si buscamos un elemento del iframe sin cambiar el
-contexto, Selenium no lo encuentra aunque esté visible.
+contexto, Selenium no lo encuentra aunque esté visible. El módulo externo
+también edita el TinyMCE de `/iframe` y regresa al documento principal.
 
 ## 6. Ventanas y pestañas (45 segundos)
 
@@ -98,6 +109,7 @@ contexto, Selenium no lo encuentra aunque esté visible.
 Muestra el enlace `target="_blank"` a `demos/ventana_secundaria.html`, cómo se
 guarda `current_window_handle`, se espera el segundo handle, se cambia de
 ventana y se verifica el mensaje.
+El módulo externo muestra el enlace “Click Here” de `/windows`.
 
 **Qué debo entender:** El orden de las ventanas no es garantía; es más seguro
 > identificar el handle nuevo comparándolo con el que ya teníamos.
@@ -113,6 +125,8 @@ ventana y se verifica el mensaje.
 **Qué muestro y hago:** Ejecuta `test_hover_muestra_texto_adicional` y muestra
 `ActionChains(driver).move_to_element(...).perform()`. En el navegador, el texto
 adicional aparece al pasar el cursor.
+En el módulo externo también se pasa sobre `.figure` en `/hovers` y se comprueba
+el nombre que aparece.
 
 **Qué debo entender:** Hover depende del estado visual de la página; se verifica
 el resultado después de realizar la acción.
@@ -127,12 +141,26 @@ el resultado después de realizar la acción.
 
 **Qué muestro y hago:** Muestra `demos/archivos/archivo_ejemplo.txt` y
 `test_upload_selecciona_archivo_local`. Ejecuta la prueba; aparece
-`archivo_ejemplo.txt` en la página.
+`archivo_ejemplo.txt` en la página. Para mostrar el flujo del sitio del curso,
+abre también el caso `/upload` del módulo externo; selecciona el archivo y pulsa
+el botón de envío.
 
 **Qué debo entender:** Esta forma aplica a un `<input type="file">` accesible.
 El sitio debe permitir que el navegador procese la selección.
 
-## 9. Transición a pytest y por qué lo usamos (50 segundos)
+## 9. Scroll y JavaScript directo (25 segundos)
+
+**Qué digo:**
+
+> Selenium también permite ejecutar JavaScript directamente en la página. En
+> este caso usamos `scrollIntoView` para llevar hasta la pantalla un elemento
+> que estaba al final del documento.
+
+**Qué muestro y hago:** Muestra
+`test_scroll_hasta_elemento_y_javascript_directo` y ejecuta esa prueba. El
+elemento final debe quedar visible.
+
+## 10. Transición a pytest y por qué lo usamos (50 segundos)
 
 **Qué digo:**
 
@@ -147,7 +175,7 @@ puede volver a ejecutar y reporta el resultado.
 **Qué debo entender:** pytest es el ejecutor y organizador de las pruebas; las
 interacciones siguen realizándose mediante Selenium.
 
-## 10. Estructura, `conftest.py`, fixture y `pytest.ini` (1 minuto)
+## 11. Estructura, `conftest.py`, fixture y `pytest.ini` (1 minuto)
 
 **Qué digo:**
 
@@ -165,7 +193,7 @@ test pide `driver` como argumento. Ejecuta el comando de la sección siguiente.
 antes del test. El código posterior al `yield` se ejecuta al terminar la prueba,
 incluido cuando falla una aserción.
 
-## 11. Demostración de configuración y cierre (40 segundos)
+## 12. Demostración de configuración y cierre (40 segundos)
 
 **Qué digo:**
 
@@ -175,7 +203,8 @@ incluido cuando falla una aserción.
 > bloques del curso.
 
 **Qué hago:** Ejecuta `python -m pytest tests/test_interacciones_bloque_6.py -v`.
-Muestra el resumen final que realmente aparezca en pantalla y, si se generó,
+La versión actual de las demos locales reúne nueve casos. Di que pasaron solo si
+la consola termina mostrando `9 passed`. Después puedes abrir
 `reports/report.html`.
 
 **Qué debo entender:** No se debe afirmar un resultado hasta que la ejecución
@@ -190,6 +219,12 @@ pip install -r requirements.txt
 python -m pytest tests/test_interacciones_bloque_6.py -v
 ```
 
+Ejemplos específicos del sitio del curso (requieren Internet):
+
+```powershell
+python -m pytest demos/test_bloque_6_sitio_externo.py -v
+```
+
 Opcional, sin ventana del navegador:
 
 ```powershell
@@ -202,8 +237,8 @@ $env:HEADLESS="1"; python -m pytest tests/test_interacciones_bloque_6.py -v
   instaladas con `pip install -r requirements.txt`.
 - **No se encuentra el archivo de upload:** ejecuta desde la raíz del
   repositorio y verifica `demos/archivos/archivo_ejemplo.txt`.
-- **La alerta deja el navegador bloqueado:** cierra la alerta aceptándola en la
-  prueba; no intentes buscar elementos de la página mientras está abierta.
+- **La confirmación deja el navegador bloqueado:** acepta o cancela la alerta
+  en el contexto de Selenium antes de buscar elementos de la página.
 - **La prueba del iframe no encuentra el botón:** confirma que se cambió al
   frame antes de buscarlo.
 - **La ventana secundaria no aparece:** permite ventanas emergentes para la
@@ -211,7 +246,7 @@ $env:HEADLESS="1"; python -m pytest tests/test_interacciones_bloque_6.py -v
 
 ## Lista de comprobación antes de grabar
 
-- [ ] Estoy en la rama `parte-1a` y el repositorio no tiene cambios ajenos.
+- [ ] Estoy en la rama `parte-2a` y el repositorio no tiene cambios ajenos.
 - [ ] Instalé las dependencias y probé el comando de demostración.
 - [ ] El navegador inicia correctamente y no hay alertas previas abiertas.
 - [ ] El archivo `archivo_ejemplo.txt` está en su ruta.
@@ -219,4 +254,6 @@ $env:HEADLESS="1"; python -m pytest tests/test_interacciones_bloque_6.py -v
       Bloque 6 y la página de demo.
 - [ ] Puedo mostrar las ventanas y el iframe en estado inicial antes de correr
       los casos automatizados.
+- [ ] Si voy a mostrar el sitio externo, tengo Internet y ejecuto solo el módulo
+      `demos/test_bloque_6_sitio_externo.py`.
 - [ ] Ajusté el ritmo y el tiempo a la duración que indicó el profesor.

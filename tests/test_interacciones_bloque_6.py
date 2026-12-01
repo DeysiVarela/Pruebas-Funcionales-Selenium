@@ -2,6 +2,7 @@ from pathlib import Path
 
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select, WebDriverWait
 
@@ -17,8 +18,13 @@ def open_demo(driver):
 def test_interacciones_con_campos_botones_y_checkbox(driver):
     open_demo(driver)
     nombre = driver.find_element(By.ID, "nombre")
+    assert nombre.is_displayed()
+    assert nombre.is_enabled()
+    nombre.clear()
+    assert nombre.get_attribute("value") == ""
     nombre.send_keys("Ana")
-    driver.find_element(By.ID, "saludar").click()
+    assert nombre.get_attribute("value") == "Ana"
+    nombre.send_keys(Keys.ENTER)
     driver.find_element(By.ID, "aceptar").click()
 
     assert driver.find_element(By.ID, "salida").text == "Hola, Ana"
@@ -32,13 +38,23 @@ def test_select_por_valor(driver):
     assert driver.find_element(By.ID, "color-elegido").text == "verde"
 
 
-def test_alerta_se_lee_y_se_acepta(driver):
+def test_confirmacion_javascript_se_acepta(driver):
     open_demo(driver)
     driver.find_element(By.ID, "mostrar-alerta").click()
     alerta = WebDriverWait(driver, 5).until(EC.alert_is_present())
 
-    assert alerta.text == "Alerta de demostración"
+    assert alerta.text == "Confirmación de demostración"
     alerta.accept()
+    assert driver.find_element(By.ID, "resultado-alerta").text == "Aceptado"
+
+
+def test_confirmacion_javascript_se_cancela(driver):
+    open_demo(driver)
+    driver.find_element(By.ID, "mostrar-alerta").click()
+    alerta = WebDriverWait(driver, 5).until(EC.alert_is_present())
+    alerta.dismiss()
+
+    assert driver.find_element(By.ID, "resultado-alerta").text == "Cancelado"
 
 
 def test_interaccion_dentro_de_iframe_y_regreso_al_documento(driver):
@@ -80,3 +96,12 @@ def test_upload_selecciona_archivo_local(driver):
     driver.find_element(By.ID, "archivo").send_keys(str(archivo.resolve()))
 
     assert driver.find_element(By.ID, "archivo-seleccionado").text == "archivo_ejemplo.txt"
+
+
+def test_scroll_hasta_elemento_y_javascript_directo(driver):
+    open_demo(driver)
+    elemento = driver.find_element(By.ID, "elemento-final")
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", elemento)
+
+    assert elemento.is_displayed()
+    assert driver.execute_script("return window.scrollY") > 0
