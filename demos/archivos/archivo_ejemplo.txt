@@ -1,0 +1,1 @@
+Archivo local para demostrar la carga con Selenium.

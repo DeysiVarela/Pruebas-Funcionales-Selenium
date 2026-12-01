@@ -52,6 +52,11 @@ def build_options(browser_name, headless):
 
 @pytest.fixture
 def driver(request):
+    """Inicia un navegador para una prueba y lo cierra al finalizarla.
+
+    Permite elegir el navegador con --browser, usar Selenium Grid con
+    --grid-url y activar el modo sin ventana con HEADLESS=1.
+    """
     browser_name = request.config.getoption("--browser")
     grid_url = request.config.getoption("--grid-url")
     headless = os.getenv("HEADLESS") == "1"
